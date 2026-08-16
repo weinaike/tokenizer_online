@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Downloaded tokenizer data (regenerate with:
+#   node --no-warnings scripts/download-tokenizers.mjs)
+public/tokenizers/
+
+# Local tooling artifacts
+.playwright-mcp/
+.DS_Store
