@@ -1,0 +1,9 @@
+# 一键部署：docker compose up -d --build
+services:
+  token-counter:
+    build: .
+    image: token-counter-visualizer
+    container_name: token-counter
+    ports:
+      - "8080:80"
+    restart: unless-stopped

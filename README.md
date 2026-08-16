@@ -10,6 +10,23 @@ npm run dev      # 开发
 npm run build    # 构建（输出 dist/）
 ```
 
+## Docker 部署（一键）
+
+```bash
+docker compose up -d --build        # http://localhost:8080
+# 或不用 compose：
+docker build -t token-counter .
+docker run -d -p 8080:80 token-counter
+```
+
+- 多阶段构建（node:22-alpine 构建 → nginx:1.27-alpine 托管），镜像约 90MB
+- nginx 已配置：gzip 压缩（11MB 词表压到约 2.1MB）、hash 资产永久缓存、
+  `/tokenizers/` 缓存一天、`index.html` 不缓存、SPA 回退
+- **自托管词表**：构建前先 `node --no-warnings scripts/download-tokenizers.mjs [仓库]`，
+  已下载的词表会被打进镜像（`.gitignore` 忽略它但不影响 Docker 构建）；
+  未下载的模型运行时自动回退 Hugging Face CDN
+- 部署到 x86 服务器（本机是 Apple Silicon 时）：`docker buildx build --platform linux/amd64 .`
+
 ## 分词引擎
 
 | 引擎 | 覆盖 | 来源 |
