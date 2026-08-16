@@ -2,6 +2,8 @@
 
 复刻 [linpp2009.com/token-counter-visualizer](https://app.linpp2009.com/zh/token-counter-visualizer) 的浏览器本地 Token 计数器：约 100 个模型、彩色分词可视化、10 种界面语言（中文、English、日本語、한국어、Español、Français、Deutsch、Português、Русский、العربية——阿语支持 RTL）。语言按浏览器偏好自动选择，切换结果持久化。
 
+**在线地址**：<https://tokenizer.yes-tek.com/>（部署于本机 Docker 容器，经 GOST 反向隧道对外发布；本机直访 <http://localhost:8080>）
+
 ## 运行
 
 ```bash
