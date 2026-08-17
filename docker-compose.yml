@@ -2,7 +2,7 @@
 services:
   token-counter:
     build: .
-    image: token-counter-visualizer
+    image: token-counter
     container_name: token-counter
     ports:
       - "8080:80"

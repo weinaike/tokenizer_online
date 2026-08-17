@@ -10,7 +10,7 @@ interface Props {
 }
 
 // Literal class strings (Tailwind's scanner needs them written out) cycling
-// 6 colors exactly like the original site: blue, green, purple, yellow, pink, indigo.
+// 6 colors: blue, green, purple, yellow, pink, indigo.
 const CHIP_COLORS = [
   'bg-blue-100 text-blue-800 hover:bg-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-900/60',
   'bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-950/60 dark:text-green-300 dark:hover:bg-green-900/60',

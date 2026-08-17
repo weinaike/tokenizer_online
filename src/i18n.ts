@@ -1,5 +1,3 @@
-// zh strings are taken verbatim from the original site; other languages are translations.
-
 export type Lang =
   | 'zh'
   | 'en'
