@@ -51,6 +51,11 @@ export interface Dict {
   breakdownTitle: string
   hide: string
   show: string
+  clear: string
+  copy: string
+  copied: string
+  emptyHint: string
+  legendTitle: string
   foundTokens: (n: number) => string
   truncated: (n: number) => string
   legend: string[]
@@ -81,6 +86,11 @@ const zh: Dict = {
   breakdownTitle: 'Token 分解',
   hide: '隐藏',
   show: '显示',
+  clear: '清空',
+  copy: '复制',
+  copied: '已复制',
+  emptyHint: '在上方输入或粘贴文本，即可实时统计 token 数',
+  legendTitle: '图例与说明',
   foundTokens: (n) => `发现 ${n} 个 tokens：`,
   truncated: (n) => `文本过长，仅显示前 ${n} 个 token`,
   legend: [
@@ -119,6 +129,11 @@ const en: Dict = {
   breakdownTitle: 'Token Breakdown',
   hide: 'Hide',
   show: 'Show',
+  clear: 'Clear',
+  copy: 'Copy',
+  copied: 'Copied',
+  emptyHint: 'Type or paste text above to count tokens in real time',
+  legendTitle: 'Legend & notes',
   foundTokens: (n) => `Found ${n} tokens:`,
   truncated: (n) => `Text too long — showing the first ${n} tokens only`,
   legend: [
@@ -158,6 +173,11 @@ const ja: Dict = {
   breakdownTitle: 'トークンの内訳',
   hide: '非表示',
   show: '表示',
+  clear: 'クリア',
+  copy: 'コピー',
+  copied: 'コピーしました',
+  emptyHint: '上の入力欄にテキストを入力または貼り付けると、トークン数がリアルタイムで表示されます',
+  legendTitle: '凡例と説明',
   foundTokens: (n) => `${n} 個のトークンが見つかりました：`,
   truncated: (n) => `テキストが長すぎるため、最初の ${n} 個のトークンのみ表示しています`,
   legend: [
@@ -197,6 +217,11 @@ const ko: Dict = {
   breakdownTitle: '토큰 분해',
   hide: '숨기기',
   show: '보기',
+  clear: '지우기',
+  copy: '복사',
+  copied: '복사됨',
+  emptyHint: '위에 텍스트를 입력하거나 붙여넣으면 토큰 수가 실시간으로 집계됩니다',
+  legendTitle: '범례 및 설명',
   foundTokens: (n) => `${n}개의 토큰 발견:`,
   truncated: (n) => `텍스트가 너무 길어 처음 ${n}개 토큰만 표시합니다`,
   legend: [
@@ -236,6 +261,11 @@ const es: Dict = {
   breakdownTitle: 'Desglose de tokens',
   hide: 'Ocultar',
   show: 'Mostrar',
+  clear: 'Limpiar',
+  copy: 'Copiar',
+  copied: 'Copiado',
+  emptyHint: 'Escribe o pega texto arriba para contar tokens en tiempo real',
+  legendTitle: 'Leyenda y notas',
   foundTokens: (n) => `Se encontraron ${n} tokens:`,
   truncated: (n) => `Texto demasiado largo: solo se muestran los primeros ${n} tokens`,
   legend: [
@@ -274,6 +304,11 @@ const fr: Dict = {
   breakdownTitle: 'Décomposition des tokens',
   hide: 'Masquer',
   show: 'Afficher',
+  clear: 'Effacer',
+  copy: 'Copier',
+  copied: 'Copié',
+  emptyHint: 'Saisissez ou collez du texte ci-dessus pour compter les tokens en temps réel',
+  legendTitle: 'Légende et notes',
   foundTokens: (n) => `${n} tokens trouvés :`,
   truncated: (n) => `Texte trop long — seuls les ${n} premiers tokens sont affichés`,
   legend: [
@@ -312,6 +347,11 @@ const de: Dict = {
   breakdownTitle: 'Token-Aufschlüsselung',
   hide: 'Ausblenden',
   show: 'Anzeigen',
+  clear: 'Leeren',
+  copy: 'Kopieren',
+  copied: 'Kopiert',
+  emptyHint: 'Geben Sie oben Text ein oder fügen Sie ihn ein, um Tokens in Echtzeit zu zählen',
+  legendTitle: 'Legende & Hinweise',
   foundTokens: (n) => `${n} Tokens gefunden:`,
   truncated: (n) => `Text zu lang — nur die ersten ${n} Tokens werden angezeigt`,
   legend: [
@@ -350,6 +390,11 @@ const pt: Dict = {
   breakdownTitle: 'Decomposição de tokens',
   hide: 'Ocultar',
   show: 'Mostrar',
+  clear: 'Limpar',
+  copy: 'Copiar',
+  copied: 'Copiado',
+  emptyHint: 'Digite ou cole texto acima para contar tokens em tempo real',
+  legendTitle: 'Legenda e notas',
   foundTokens: (n) => `${n} tokens encontrados:`,
   truncated: (n) => `Texto longo demais — mostrando apenas os primeiros ${n} tokens`,
   legend: [
@@ -388,6 +433,11 @@ const ru: Dict = {
   breakdownTitle: 'Разбивка на токены',
   hide: 'Скрыть',
   show: 'Показать',
+  clear: 'Очистить',
+  copy: 'Копировать',
+  copied: 'Скопировано',
+  emptyHint: 'Введите или вставьте текст выше, чтобы считать токены в реальном времени',
+  legendTitle: 'Легенда и примечания',
   foundTokens: (n) => `Найдено токенов: ${n}`,
   truncated: (n) => `Текст слишком длинный — показаны только первые ${n} токенов`,
   legend: [
@@ -426,6 +476,11 @@ const ar: Dict = {
   breakdownTitle: 'تفصيل التوكنات',
   hide: 'إخفاء',
   show: 'إظهار',
+  clear: 'مسح',
+  copy: 'نسخ',
+  copied: 'تم النسخ',
+  emptyHint: 'اكتب أو الصق النص في الأعلى لحساب عدد التوكنات في الوقت الفعلي',
+  legendTitle: 'مفتاح الرموز والملاحظات',
   foundTokens: (n) => `تم العثور على ${n} توكن:`,
   truncated: (n) => `النص طويل جدًا — يُعرض أول ${n} توكن فقط`,
   legend: [

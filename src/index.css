@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+/* Dark overscroll/backdrop — the app root covers the viewport, but the area
+   beyond it (rubber-band scroll, brief pre-mount flash) must stay dark too. */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #030712;
+  }
+}

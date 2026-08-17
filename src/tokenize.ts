@@ -3,9 +3,13 @@
 //  - tiktoken: js-tiktoken with locally bundled BPE ranks (dynamic import per encoding)
 //  - hf:       transformers.js AutoTokenizer, fetches tokenizer.json from the HF hub
 //  - kimi:     fetches Moonshot's tiktoken.model and drives js-tiktoken with the Kimi BPE pattern
+//
+// Loads are served from a promise cache, and prefetchAll() warms every
+// tokenizer in the catalog in the background right after page load — so
+// whichever model the user picks is already loaded.
 
 import type { PreTrainedTokenizer } from '@huggingface/transformers'
-import type { ModelDef, TiktokenEncoding } from './models'
+import { MODELS, type Engine, type ModelDef, type TiktokenEncoding } from './models'
 
 export interface Tokenized {
   ids: number[]
@@ -16,47 +20,120 @@ interface Tokenizer {
   run(text: string): Tokenized
 }
 
-const cache = new Map<string, Promise<Tokenizer>>()
-
-// Progress sink for the UI: set on each getTokenizer call, read at event time
-// so even a load started by a background prefetch reports to the active UI.
-let progressListener: ((loaded: number, total: number) => void) | null = null
-
-// Warm a tokenizer in the background (app mount, model-option hover) so the
-// first real tokenization feels instant. Failures are ignored — the actual
-// load path surfaces them.
-export function prefetch(model: ModelDef): void {
-  getTokenizer(model).catch(() => {})
+// Progress sink attached to each cached tokenizer. The UI assigns `emit` when
+// it awaits that tokenizer — including a load started earlier by a background
+// prefetch — so an in-flight download reports to whoever is waiting on it,
+// and to nobody when it is only being warmed.
+interface Sink {
+  emit(loaded: number, total: number): void
 }
+
+interface Entry {
+  promise: Promise<Tokenizer>
+  sink: Sink
+}
+
+const cache = new Map<string, Entry>()
+
+function keyOf(engine: Engine): string {
+  if (engine.kind === 'tiktoken') return `tiktoken:${engine.encoding}`
+  if (engine.kind === 'hf') return `hf:${engine.repo}`
+  return 'kimi'
+}
+
+// Loads the user is actively waiting on (getTokenizer called with a progress
+// callback). The background warm-up queue pauses while any is in flight.
+let foregroundLoads = 0
+let drainWaiters: (() => void)[] = []
 
 export function getTokenizer(
   model: ModelDef,
   onProgress?: (loaded: number, total: number) => void,
 ): Promise<Tokenizer> {
-  if (onProgress) progressListener = onProgress
-  const key =
-    model.engine.kind === 'tiktoken'
-      ? `tiktoken:${model.engine.encoding}`
-      : model.engine.kind === 'hf'
-        ? `hf:${model.engine.repo}`
-        : 'kimi'
-
+  const key = keyOf(model.engine)
   let entry = cache.get(key)
   if (!entry) {
-    entry = (async () => {
-      switch (model.engine.kind) {
-        case 'tiktoken':
-          return makeTiktoken(model.engine.encoding)
-        case 'hf':
-          return makeHf(model.engine.repo)
-        case 'kimi':
-          return makeKimi()
-      }
-    })()
-    entry.catch(() => cache.delete(key)) // allow retry after a network failure
+    const sink: Sink = { emit: () => {} }
+    const promise = makeTokenizer(model.engine, sink)
+    promise.catch(() => cache.delete(key)) // allow retry after a network failure
+    entry = { promise, sink }
     cache.set(key, entry)
   }
-  return entry
+  if (onProgress) {
+    entry.sink.emit = onProgress
+    foregroundLoads++
+    const done = () => {
+      foregroundLoads--
+      if (foregroundLoads === 0) drainWaiters.splice(0).forEach((wake) => wake())
+    }
+    entry.promise.then(done, done)
+  }
+  return entry.promise
+}
+
+// Warm a tokenizer in the background (model-option hover) so selection feels
+// instant. Failures are ignored — the actual load path surfaces them.
+export function prefetch(model: ModelDef): void {
+  getTokenizer(model).catch(() => {})
+}
+
+// Warm EVERY tokenizer in the catalog after page load, so the user never
+// waits for a download when picking a model. Guardrails keep it polite:
+//  - skipped entirely on data-saver / 2G connections
+//  - strictly one load at a time, each started at a browser-idle moment
+//  - pauses while the user is actively waiting on a tokenizer load
+//  - a failed item is just skipped (retrying is the real load path's job)
+export function prefetchAll(): void {
+  const conn = (
+    navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+  ).connection
+  if (conn?.saveData || (conn?.effectiveType ?? '').includes('2g')) return
+
+  const seen = new Set<string>()
+  const unique = MODELS.filter((m) => {
+    const key = keyOf(m.engine)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+
+  void (async () => {
+    for (const model of unique) {
+      await drainForeground()
+      await waitIdle()
+      await getTokenizer(model).catch(() => {})
+    }
+  })()
+}
+
+function drainForeground(): Promise<void> {
+  return foregroundLoads === 0
+    ? Promise.resolve()
+    : new Promise((resolve) => drainWaiters.push(resolve))
+}
+
+// Idle moment to start the next background load. Hidden tabs never fire idle
+// callbacks, so fall back to a timer there — a background tab is actually a
+// great time to keep warming.
+function waitIdle(): Promise<void> {
+  return new Promise((resolve) => {
+    if (document.hidden || typeof requestIdleCallback === 'undefined') {
+      setTimeout(resolve, document.hidden ? 1000 : 300)
+      return
+    }
+    requestIdleCallback(() => resolve(), { timeout: 3000 })
+  })
+}
+
+function makeTokenizer(engine: Engine, sink: Sink): Promise<Tokenizer> {
+  switch (engine.kind) {
+    case 'tiktoken':
+      return makeTiktoken(engine.encoding)
+    case 'hf':
+      return makeHf(engine.repo, sink)
+    case 'kimi':
+      return makeKimi(sink)
+  }
 }
 
 // ── js-tiktoken (OpenAI native) ────────────────────────────────────────────
@@ -104,18 +181,34 @@ function selfHostedRepos(): Promise<Set<string>> {
   return manifest
 }
 
-async function makeHf(repo: string): Promise<Tokenizer> {
-  const [{ AutoTokenizer, env }, local] = await Promise.all([
-    import('@huggingface/transformers'),
-    selfHostedRepos(),
-  ])
-  env.allowLocalModels = local.has(repo)
-  env.localModelPath = '/tokenizers/'
+// transformers.js has only a GLOBAL local/remote switch (env.allowLocalModels)
+// read mid-load, so with concurrent loads a per-repo decision would race.
+// The safe configuration is all-or-nothing, computed once before any load:
+// same-origin copies only when the manifest covers every repo in the catalog,
+// HF hub for everything otherwise.
+let hfEnvConfig: Promise<void> | null = null
+
+function configureHfEnv(): Promise<void> {
+  hfEnvConfig ??= (async () => {
+    const [local, { env }] = await Promise.all([
+      selfHostedRepos(),
+      import('@huggingface/transformers'),
+    ])
+    const used = new Set(MODELS.flatMap((m) => (m.engine.kind === 'hf' ? [m.engine.repo] : [])))
+    env.allowLocalModels = [...used].every((repo) => local.has(repo))
+    env.localModelPath = '/tokenizers/'
+  })()
+  return hfEnvConfig
+}
+
+async function makeHf(repo: string, sink: Sink): Promise<Tokenizer> {
+  await configureHfEnv()
+  const { AutoTokenizer } = await import('@huggingface/transformers')
 
   const tokenizer: PreTrainedTokenizer = await AutoTokenizer.from_pretrained(repo, {
     progress_callback: (p: { status?: string; file?: string; loaded?: number; total?: number }) => {
       if (p?.status === 'progress' && p.file === 'tokenizer.json') {
-        progressListener?.(p.loaded ?? 0, p.total ?? 0)
+        sink.emit(p.loaded ?? 0, p.total ?? 0)
       }
     },
   })
@@ -142,7 +235,7 @@ const KIMI_VOCAB_URL =
   'https://huggingface.co/moonshotai/Kimi-K2-Instruct/resolve/main/tiktoken.model'
 
 // Streamed fetch with progress reporting (the Kimi vocab is ~4MB).
-async function fetchKimiVocab(): Promise<string> {
+async function fetchKimiVocab(sink: Sink): Promise<string> {
   // Prefer a self-hosted copy if the download script was run.
   let r: Response
   if ((await selfHostedRepos()).has('moonshotai/Kimi-K2-Instruct')) {
@@ -162,7 +255,7 @@ async function fetchKimiVocab(): Promise<string> {
     if (done) break
     chunks.push(value)
     loaded += value.length
-    progressListener?.(loaded, total)
+    sink.emit(loaded, total)
   }
   return await new Blob(chunks).text()
 }
@@ -204,8 +297,8 @@ function toJsTiktokenRanks(raw: string): string {
   return lines.join('\n')
 }
 
-async function makeKimi(): Promise<Tokenizer> {
-  const [{ Tiktoken }, raw] = await Promise.all([import('js-tiktoken/lite'), fetchKimiVocab()])
+async function makeKimi(sink: Sink): Promise<Tokenizer> {
+  const [{ Tiktoken }, raw] = await Promise.all([import('js-tiktoken/lite'), fetchKimiVocab(sink)])
   const enc = new Tiktoken({
     pat_str: KIMI_PAT_STR,
     special_tokens: {},
