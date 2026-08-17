@@ -3,18 +3,370 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#030712" />
     <title>Token计数器与分词器可视化 | Token Counter & Tokenizer Visualizer</title>
     <meta
       name="description"
-      content="在浏览器本地精确计算 GPT-4o、Claude、Gemini、Llama、DeepSeek、Qwen 等模型的 token 数量，并以彩色分词可视化展示"
+      content="免费在线 Token 计数器与分词器可视化：浏览器本地运行，支持 GPT-5.6、Claude、Gemini、GLM、DeepSeek、Qwen、Kimi 等 98 个模型，文本不上传任何服务器。Free browser-local AI token counter for 98 models — no signup, nothing leaves your device."
     />
+    <link rel="canonical" href="https://tokenizer.yes-tek.com/" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233b82f6'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial'%3ET%3C/text%3E%3C/svg%3E"
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yes-Tek Token Counter" />
+    <meta property="og:title" content="Token计数器与分词器可视化 | Token Counter & Tokenizer Visualizer" />
+    <meta
+      property="og:description"
+      content="Free browser-local AI token counter for 98 models — GPT, Claude, Gemini, Llama, DeepSeek, GLM, Qwen, Kimi. Color-coded token visualization; your text never leaves your device. 免费、本地运行的 Token 计数器。"
+    />
+    <meta property="og:url" content="https://tokenizer.yes-tek.com/" />
+    <meta property="og:image" content="https://tokenizer.yes-tek.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI token counter with color-coded token breakdown for GPT-5.6" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Token计数器与分词器可视化 | Token Counter & Tokenizer Visualizer" />
+    <meta
+      name="twitter:description"
+      content="Free browser-local AI token counter for 98 models — no signup, nothing leaves your device."
+    />
+    <meta name="twitter:image" content="https://tokenizer.yes-tek.com/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://tokenizer.yes-tek.com/#organization",
+            "name": "Yes-Tek",
+            "url": "https://yes-tek.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://tokenizer.yes-tek.com/icon.svg"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://tokenizer.yes-tek.com/#app",
+            "name": "AI Token Counter & Tokenizer Visualizer",
+            "alternateName": [
+              "AI Token计数器与分词器",
+              "Token计数器与分词器可视化",
+              "Token Counter & Tokenizer Visualizer"
+            ],
+            "url": "https://tokenizer.yes-tek.com/",
+            "description": "Free browser-based AI token counter and tokenizer visualizer covering 98 models across 11 families — OpenAI GPT, Anthropic Claude, Google Gemini, Meta Llama, DeepSeek, GLM, Qwen, Mistral, Kimi K2–K3, MiniMax and MiMo. Counts tokens, characters and words, and renders each token as a color-coded block with its token ID. All tokenization runs locally in the browser; text is never uploaded to any server. 网页版 AI Token 计数器与分词器可视化：浏览器本地运行，支持 GPT、Claude、Gemini、Llama、DeepSeek、GLM、Qwen、Mistral、Kimi、MiniMax、MiMo 等 98 个模型，文本不会上传到任何服务器。",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "browserRequirements": "Requires JavaScript",
+            "softwareVersion": "1.0.0",
+            "isAccessibleForFree": true,
+            "inLanguage": ["zh-CN", "en", "ja", "ko", "es", "fr", "de", "pt", "ru", "ar"],
+            "featureList": [
+              "Counts tokens for 98 AI models across 11 families: OpenAI GPT, Anthropic Claude, Google Gemini, Meta Llama, DeepSeek, GLM, Qwen, Mistral, Kimi, MiniMax and MiMo",
+              "Exact counts for OpenAI models using native tiktoken encodings (o200k_base, cl100k_base)",
+              "In-browser Hugging Face community tokenizers (transformers.js) for Claude, Gemini, Llama, DeepSeek, GLM, Qwen, Mistral, Kimi, MiniMax and MiMo",
+              "Kimi K2–K3 tokenization via a custom loader that converts Moonshot's published tiktoken.model for js-tiktoken",
+              "Color-coded token breakdown showing each token, with its numeric token ID on hover",
+              "Token, character and word counts, with CJK-correct word counting via Intl.Segmenter",
+              "Interface in 10 languages (中文, English, 日本語, 한국어, Español, Français, Deutsch, Português, Русский, العربية) with full right-to-left support for Arabic",
+              "100% local, in-browser processing — text never leaves the device",
+              "Background tokenizer prefetching so switching models is instant after first load"
+            ],
+            "keywords": "token counter, tokenizer visualizer, AI token count, LLM tokenizer, tiktoken, GPT token counter, Claude token counter, Gemini token counter, Qwen token counter, token计数器, 分词器可视化, token计算",
+            "screenshot": "https://tokenizer.yes-tek.com/og-image.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": { "@id": "https://tokenizer.yes-tek.com/#organization" },
+            "author": { "@id": "https://tokenizer.yes-tek.com/#organization" },
+            "datePublished": "2026-08-16",
+            "dateModified": "2026-08-16"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://tokenizer.yes-tek.com/#webpage",
+            "url": "https://tokenizer.yes-tek.com/",
+            "name": "AI Token Counter & Tokenizer Visualizer | Token计数器与分词器可视化",
+            "inLanguage": "zh-CN",
+            "about": { "@id": "https://tokenizer.yes-tek.com/#app" },
+            "isPartOf": { "@id": "https://tokenizer.yes-tek.com/#app" },
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": ["#root h1", "#seo-summary", "#seo-privacy"]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://tokenizer.yes-tek.com/#faq",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://tokenizer.yes-tek.com/#webpage" },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is my text uploaded to a server when I count tokens?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. All tokenization runs entirely in your browser — OpenAI models use the bundled js-tiktoken library and other models use Hugging Face tokenizers executed in-browser via transformers.js. Your text never leaves your device and is not sent to any server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which AI models are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "98 models across 11 families: OpenAI GPT (GPT-5.6, GPT-5.5, GPT-5, GPT-4o, GPT-4 and GPT-OSS), Anthropic Claude (up to Claude Opus 4.8 and Claude Fable 5), Google Gemini (Gemini 3 Pro/Flash and 2.5), Meta Llama (Llama 3–4), DeepSeek (V3–V4, R1 and R1-Distill), GLM (4.5–5.2), Qwen (2.5–3.5, QwQ and Coder), Mistral, Kimi (K2–K3), MiniMax (M2–M2.7) and Xiaomi MiMo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How accurate are the token counts compared to the official APIs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Counts for OpenAI models are exact — they are computed with OpenAI's native tiktoken encodings (o200k_base and cl100k_base). For Claude, Llama, DeepSeek, Qwen and other open models, community tokenizers are used; they are reverse-engineered but quite accurate. For models whose tokenizers are unpublished (Claude 4.7+ and Gemini), the closest published tokenizer is used, so actual counts may be 0–35% higher."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I count tokens for a specific model?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the site, pick a model from the selector (grouped by vendor family), then paste or type your text. The token count updates automatically as you type, along with character and word counts, plus a colored breakdown where each block is one token and hovering shows its token ID."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the token counter free? Do I need an account or API key?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is completely free and requires no account, no API key and no sign-up. Everything runs locally in your browser, so there are no usage limits or quotas."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which languages does the interface support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ten languages: 中文 (Chinese), English, 日本語 (Japanese), 한국어 (Korean), Español, Français, Deutsch, Português, Русский (Russian) and العربية (Arabic, with right-to-left layout). The language is selected automatically from your browser settings, and a manual choice is remembered on your device."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do the colored blocks in the token breakdown mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each colored block represents a single token. Hovering a block shows that token's numeric ID, and ⎵ marks a space token. This makes it easy to see exactly how a model splits your text, including how Chinese, Japanese and Korean text is segmented."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is the first token count for some models slower?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each model's tokenizer file is downloaded the first time it is used, and the download shows its progress. The default model's tokenizer is prefetched as soon as the page opens, and every other tokenizer is warmed in the background while the browser is idle, so switching models is usually instant. Downloaded tokenizers are cached by the browser, making later visits fast."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      静态 SEO 壳：React 18 createRoot().render() 挂载时会清空 #root 的全部子节点，
+      真实用户几乎无感（毫秒级被应用替换），而不执行 JS 的爬虫（GPTBot/ClaudeBot/
+      PerplexityBot 等）可以读到完整内容。修改时请与上方 FAQPage JSON-LD 保持一致。
+    -->
+    <div id="root">
+      <style>
+        #root {
+          font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+          max-width: 56rem;
+          margin: 0 auto;
+          padding: 1.5rem;
+          color: #0f172a;
+        }
+        #root h1 { font-size: 1.5rem; font-weight: 700; margin: 0.5rem 0; }
+        #root h2 { font-size: 1.15rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+        #root p { line-height: 1.65; margin: 0.5rem 0; color: #334155; }
+        #root details {
+          margin: 0.4rem 0;
+          padding: 0.5rem 0.75rem;
+          background: #f8fafc;
+          border-radius: 0.5rem;
+        }
+        #root summary { cursor: pointer; font-weight: 600; }
+        /* Dark mode: covers the pre-mount flash and the page overscroll area. */
+        @media (prefers-color-scheme: dark) {
+          body { background: #030712; }
+          #root { color: #e5e7eb; }
+          #root h1 { color: #f3f4f6; }
+          #root h2 { color: #e5e7eb; }
+          #root p { color: #9ca3af; }
+          #root details { background: #111827; }
+        }
+      </style>
+      <h1>AI Token 计数器与分词器 · Token Counter &amp; Tokenizer Visualizer</h1>
+      <p id="seo-summary">
+        免费、无需注册的在线 Token 计数器与分词器可视化，支持 GPT-5.6、Claude、Gemini
+        3、Llama、DeepSeek-V4、GLM-5.2、Qwen3.5、Kimi-K3、MiniMax、MiMo 等 98
+        个模型（11 个家族）。输入文本即可实时获得 token 数、字符数、单词数，并以彩色分词块展示每个
+        token 及其 ID。
+      </p>
+      <p id="seo-summary-en" lang="en">
+        Free, browser-local token counter and tokenizer visualizer for 98 AI models across
+        11 families — GPT-5.6, Claude, Gemini, Llama, DeepSeek, GLM, Qwen, Mistral, Kimi
+        K2–K3, MiniMax and MiMo. Shows token, character and word counts with a color-coded
+        per-token breakdown and token IDs.
+      </p>
+      <p id="seo-privacy">
+        所有分词均在浏览器本地完成，文本不会上传到任何服务器。All tokenization runs locally
+        in your browser — your text never leaves your device.
+      </p>
+      <section id="faq" lang="en">
+        <h2>FAQ · 常见问题</h2>
+        <details>
+          <summary>Is my text uploaded to a server when I count tokens?</summary>
+          <p>
+            No. All tokenization runs entirely in your browser — OpenAI models use the
+            bundled js-tiktoken library and other models use Hugging Face tokenizers executed
+            in-browser via transformers.js. Your text never leaves your device and is not sent
+            to any server.
+          </p>
+        </details>
+        <details>
+          <summary>Which AI models are supported?</summary>
+          <p>
+            98 models across 11 families: OpenAI GPT (GPT-5.6, GPT-5.5, GPT-5, GPT-4o, GPT-4
+            and GPT-OSS), Anthropic Claude (up to Claude Opus 4.8 and Claude Fable 5), Google
+            Gemini (Gemini 3 Pro/Flash and 2.5), Meta Llama (Llama 3–4), DeepSeek (V3–V4, R1
+            and R1-Distill), GLM (4.5–5.2), Qwen (2.5–3.5, QwQ and Coder), Mistral, Kimi
+            (K2–K3), MiniMax (M2–M2.7) and Xiaomi MiMo.
+          </p>
+        </details>
+        <details>
+          <summary>How accurate are the token counts compared to the official APIs?</summary>
+          <p>
+            Counts for OpenAI models are exact — they are computed with OpenAI's native
+            tiktoken encodings (o200k_base and cl100k_base). For Claude, Llama, DeepSeek, Qwen
+            and other open models, community tokenizers are used; they are reverse-engineered
+            but quite accurate. For models whose tokenizers are unpublished (Claude 4.7+ and
+            Gemini), the closest published tokenizer is used, so actual counts may be 0–35%
+            higher.
+          </p>
+        </details>
+        <details>
+          <summary>How do I count tokens for a specific model?</summary>
+          <p>
+            Open the site, pick a model from the selector (grouped by vendor family), then
+            paste or type your text. The token count updates automatically as you type, along
+            with character and word counts, plus a colored breakdown where each block is one
+            token and hovering shows its token ID.
+          </p>
+        </details>
+        <details>
+          <summary>Is the token counter free? Do I need an account or API key?</summary>
+          <p>
+            It is completely free and requires no account, no API key and no sign-up.
+            Everything runs locally in your browser, so there are no usage limits or quotas.
+          </p>
+        </details>
+        <details>
+          <summary>Which languages does the interface support?</summary>
+          <p>
+            Ten languages: 中文 (Chinese), English, 日本語 (Japanese), 한국어 (Korean),
+            Español, Français, Deutsch, Português, Русский (Russian) and العربية (Arabic,
+            with right-to-left layout). The language is selected automatically from your
+            browser settings, and a manual choice is remembered on your device.
+          </p>
+        </details>
+        <details>
+          <summary>What do the colored blocks in the token breakdown mean?</summary>
+          <p>
+            Each colored block represents a single token. Hovering a block shows that token's
+            numeric ID, and ⎵ marks a space token. This makes it easy to see exactly how a
+            model splits your text, including how Chinese, Japanese and Korean text is
+            segmented.
+          </p>
+        </details>
+        <details>
+          <summary>Why is the first token count for some models slower?</summary>
+          <p>
+            Each model's tokenizer file is downloaded the first time it is used, and the
+            download shows its progress. The default model's tokenizer is prefetched as soon
+            as the page opens, and every other tokenizer is warmed in the background while the
+            browser is idle, so switching models is usually instant. Downloaded tokenizers are
+            cached by the browser, making later visits fast.
+          </p>
+        </details>
+      </section>
+      <noscript>
+        <p>
+          本应用的交互功能需要启用 JavaScript。交互需启用 JavaScript，上方常见问题解答无需脚本即可阅读。
+        </p>
+      </noscript>
+    </div>
+    <script>
+      // 沙箱环境（如某些扩展的预览窗格）中 origin 为 null，浏览器会拦截带
+      // crossorigin 属性的外链 JS/CSS，应用无法启动。内联脚本不受影响，
+      // 检测到该场景时直接提示用户复制网址到新窗口打开。
+      ;(function () {
+        var sandboxed = false
+        try {
+          localStorage.getItem('tokviz-lang')
+        } catch (e) {
+          sandboxed = true
+        }
+        if (!sandboxed && window.origin === 'null') sandboxed = true
+        if (!sandboxed) return
+
+        var zh = (navigator.language || '').toLowerCase().indexOf('zh') === 0
+        var s = zh
+          ? {
+              title: '当前环境无法运行本应用',
+              body: '页面处于受限的嵌入（沙箱）环境中，浏览器拦截了应用资源。请复制下面的网址，在新的浏览器窗口中打开：',
+            }
+          : {
+              title: 'This app cannot run here',
+              body: 'The page is embedded in a restricted (sandboxed) context and the browser blocked its resources. Copy the URL below and open it in a new browser window:',
+            }
+        var box = document.createElement('div')
+        box.style.cssText =
+          'min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding:24px;box-sizing:border-box;margin:0'
+        box.innerHTML =
+          '<div style="max-width:480px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:32px;box-shadow:0 4px 12px rgba(0,0,0,.06)">' +
+          '<div style="font-size:28px;margin-bottom:12px">⚠️</div>' +
+          '<h1 style="font-size:18px;margin:0 0 8px;color:#0f172a">' +
+          s.title +
+          '</h1>' +
+          '<p style="font-size:14px;line-height:1.6;color:#475569;margin:0 0 16px">' +
+          s.body +
+          '</p>' +
+          '<code style="display:block;padding:10px 12px;background:#f1f5f9;border-radius:8px;font-size:14px;color:#1d4ed8;word-break:break-all;user-select:all">' +
+          location.href +
+          '</code>' +
+          '</div>'
+        var root = document.getElementById('root')
+        root.innerHTML = ''
+        root.appendChild(box)
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

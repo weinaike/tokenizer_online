@@ -1,0 +1,24 @@
+# Yes-Tek Token Counter & Tokenizer
+
+> Free online AI token counter and tokenizer visualizer that runs entirely in the browser. Counts tokens for 98 models — GPT, Claude, Gemini, GLM, DeepSeek, Qwen, Llama, Kimi — using each model's own tokenizer, with a color-coded token breakdown and token IDs. No sign-up; text is never uploaded to any server.
+
+## Main Tool
+
+- [Token Counter & Tokenizer Visualizer](https://tokenizer.yes-tek.com/): Paste text, pick a model, get the exact token count, character count, and word count plus an interactive per-token visualization. The FAQ at the bottom of the page answers accuracy, privacy, and coverage questions.
+
+## Accuracy & Methodology
+
+- [Tokenizer accuracy explained](https://tokenizer.yes-tek.com/#faq): OpenAI models use native js-tiktoken (exact). Open-weight models (Llama, Qwen, DeepSeek, GLM, Mistral) use their published Hugging Face tokenizers. Models with unpublished tokenizers (Claude 4.7+, Gemini) are approximated with the previous generation and may undercount by 0–35%.
+
+## Privacy
+
+- [Local-first processing](https://tokenizer.yes-tek.com/#privacy): All tokenization runs locally in the user's browser; no text is transmitted to any server.
+
+## Models & Languages
+
+- [Supported models](https://tokenizer.yes-tek.com/): 98 tokenizers spanning OpenAI, Anthropic (approximated), Google (approximated), Meta Llama, DeepSeek, Alibaba Qwen, Zhipu GLM, Moonshot Kimi, Mistral, and MiniMax, with an interface in 10 languages including Chinese, English, Japanese, Korean, and Arabic (RTL).
+
+## Optional
+
+- [OpenAI tiktoken](https://github.com/openai/tiktoken): Open-source BPE tokenizer used for exact OpenAI model counts.
+- [transformers.js](https://huggingface.co/docs/transformers.js): Library that runs Hugging Face tokenizers in-browser, enabling local processing.

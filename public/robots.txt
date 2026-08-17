@@ -1,0 +1,38 @@
+# tokenizer.yes-tek.com — AI Token Counter & Tokenizer Visualizer
+# All search engines and AI crawlers are welcome.
+
+User-agent: *
+Disallow: /tokenizers/
+
+# AI crawlers — explicit allow (documentation of intent)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://tokenizer.yes-tek.com/sitemap.xml
